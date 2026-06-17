@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#245501">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="GPA Tool">
+    <meta name="description" content="METU Sociology GPA Calculator">
+
+    <title>GPA Tool</title>
+
+    <link rel="manifest" href="{{ url_for('manifest') }}">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='images/apple-touch-icon.png') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/favicon.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <div class="brand">
+                <div class="logo-wrap">
+                    <img
+                        src="{{ url_for('static', filename='images/logo.png') }}"
+                        alt="METU logo"
+                        class="brand-logo"
+                    >
+                </div>
+                <div class="brand-copy">
+                    <p class="eyebrow">METU Sociology</p>
+                    <h1>GPA Tool</h1>
+                    <p class="subtitle">Calculate your cumulative GPA quickly.</p>
+                </div>
+            </div>
+
+            <div class="desktop-actions">
+                <button type="button" class="button button-secondary" id="resetGradesTop">
+                    Reset grades
+                </button>
+                <button type="button" class="button button-primary" id="calculateTop">
+                    Calculate
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <section class="stats" aria-label="GPA summary">
+                <article class="stat-card stat-card-main">
+                    <span class="stat-label">GPA</span>
+                    <strong class="stat-value" id="gpaValue">—</strong>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">Counted credits</span>
+                    <strong class="stat-value stat-value-small" id="creditValue">0</strong>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">Total points</span>
+                    <strong class="stat-value stat-value-small" id="pointValue">0.00</strong>
+                </article>
+            </section>
+
+            <section class="intro-card">
+                <div>
+                    <h2>Your courses</h2>
+                    <p>
+                        Select a letter grade for each completed course. Blank grades and W grades
+                        are not included in the calculation.
+                    </p>
+                </div>
+                <span class="save-badge" id="saveBadge">Saved on this device</span>
+            </section>
+
+            <div class="semester-list" id="semesterList">
+                {% for semester in semesters %}
+                <details class="semester-card" data-semester="{{ semester.name }}" {% if loop.index <= 2 %}open{% endif %}>
+                    <summary>
+                        <span>
+                            <span class="semester-kicker">Semester {{ loop.index }}</span>
+                            <strong>{{ semester.name }}</strong>
+                        </span>
+                        <span class="semester-summary">
+                            <span class="semester-progress" data-progress>0 graded</span>
+                            <span class="chevron" aria-hidden="true"></span>
+                        </span>
+                    </summary>
+
+                    <div class="semester-content">
+                        <div class="course-grid course-grid-head" aria-hidden="true">
+                            <span>Course</span>
+                            <span>Credit</span>
+                            <span>Grade</span>
+                            <span></span>
+                        </div>
+
+                        <div class="course-rows" data-course-rows>
+                            {% for course in semester.courses %}
+                            <div class="course-row">
+                                <label class="field course-field">
+                                    <span class="mobile-label">Course</span>
+                                    <input
+                                        type="text"
+                                        value="{{ course.name }}"
+                                        class="course-name"
+                                        autocomplete="off"
+                                    >
+                                </label>
+
+                                <label class="field credit-field">
+                                    <span class="mobile-label">Credit</span>
+                                    <input
+                                        type="number"
+                                        value="{{ course.credit }}"
+                                        class="course-credit"
+                                        min="0"
+                                        max="20"
+                                        step="0.5"
+                                        inputmode="decimal"
+                                    >
+                                </label>
+
+                                <label class="field grade-field">
+                                    <span class="mobile-label">Grade</span>
+                                    <select class="course-grade">
+                                        {% for grade in grades %}
+                                        <option value="{{ grade }}">
+                                            {{ grade if grade else "—" }}
+                                        </option>
+                                        {% endfor %}
+                                    </select>
+                                </label>
+
+                                <button
+                                    type="button"
+                                    class="remove-button"
+                                    aria-label="Remove course"
+                                    title="Remove course"
+                                >
+                                    <span aria-hidden="true">×</span>
+                                </button>
+                            </div>
+                            {% endfor %}
+                        </div>
+
+                        <button type="button" class="add-course-button" data-add-course>
+                            <span aria-hidden="true">＋</span>
+                            Add course
+                        </button>
+                    </div>
+                </details>
+                {% endfor %}
+            </div>
+        </main>
+    </div>
+
+    <div class="mobile-action-bar">
+        <button type="button" class="button button-secondary" id="resetGradesBottom">
+            Reset
+        </button>
+        <button type="button" class="button button-primary" id="calculateBottom">
+            Calculate GPA
+        </button>
+    </div>
+
+    <dialog class="notice-dialog" id="startupNotice">
+        <div class="dialog-icon">GPA</div>
+        <h2>Welcome to GPA Tool</h2>
+        <p>
+            This tool was developed by Ersen Karcı for Melisa Coşkun and her friends
+            from the METU Sociology Department.
+        </p>
+        <button type="button" class="button button-primary dialog-button" id="closeNotice">
+            Continue
+        </button>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <template id="courseRowTemplate">
+        <div class="course-row">
+            <label class="field course-field">
+                <span class="mobile-label">Course</span>
+                <input type="text" value="New Course" class="course-name" autocomplete="off">
+            </label>
+
+            <label class="field credit-field">
+                <span class="mobile-label">Credit</span>
+                <input
+                    type="number"
+                    value="0"
+                    class="course-credit"
+                    min="0"
+                    max="20"
+                    step="0.5"
+                    inputmode="decimal"
+                >
+            </label>
+
+            <label class="field grade-field">
+                <span class="mobile-label">Grade</span>
+                <select class="course-grade">
+                    {% for grade in grades %}
+                    <option value="{{ grade }}">
+                        {{ grade if grade else "—" }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </label>
+
+            <button type="button" class="remove-button" aria-label="Remove course" title="Remove course">
+                <span aria-hidden="true">×</span>
+            </button>
+        </div>
+    </template>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>

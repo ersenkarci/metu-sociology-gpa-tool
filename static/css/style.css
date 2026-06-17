@@ -1,0 +1,769 @@
+:root {
+    --forest: #245501;
+    --forest-dark: #173900;
+    --leaf: #70a93c;
+    --leaf-bright: #8bc34a;
+    --pistachio: #dff5c8;
+    --pistachio-soft: #f7fff0;
+    --surface: #ffffff;
+    --surface-muted: #f3f8ee;
+    --text: #1c2a16;
+    --text-muted: #66735f;
+    --border: #dce9d2;
+    --danger: #b33f3f;
+    --danger-soft: #fff0f0;
+    --shadow: 0 16px 45px rgba(36, 85, 1, 0.10);
+    --shadow-soft: 0 7px 22px rgba(36, 85, 1, 0.07);
+    --radius-xl: 28px;
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background: var(--pistachio-soft);
+    scroll-behavior: smooth;
+}
+
+body {
+    min-width: 320px;
+    margin: 0;
+    color: var(--text);
+    background:
+        radial-gradient(circle at 10% -10%, rgba(139, 195, 74, 0.24), transparent 31rem),
+        linear-gradient(180deg, #fafff6 0%, #f4faef 100%);
+    font-family:
+        Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.app-shell {
+    width: min(1120px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 24px 0 84px;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 132px;
+    padding: 24px 28px;
+    color: white;
+    background:
+        radial-gradient(circle at 0% 0%, rgba(139, 195, 74, 0.55), transparent 25rem),
+        linear-gradient(135deg, var(--forest), var(--forest-dark));
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    min-width: 0;
+}
+
+.logo-wrap {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 128px;
+    height: 76px;
+    padding: 10px 12px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.13);
+}
+
+.brand-logo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.brand-copy {
+    min-width: 0;
+}
+
+.eyebrow {
+    margin: 0 0 4px;
+    color: #d9f5c1;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 3.15rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
+}
+
+.subtitle {
+    margin: 9px 0 0;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.98rem;
+}
+
+.desktop-actions {
+    display: flex;
+    gap: 10px;
+    flex: 0 0 auto;
+}
+
+.button {
+    min-height: 46px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 13px;
+    cursor: pointer;
+    font-weight: 800;
+    transition:
+        transform 150ms ease,
+        box-shadow 150ms ease,
+        background 150ms ease;
+}
+
+.button:active {
+    transform: translateY(1px) scale(0.99);
+}
+
+.button-primary {
+    color: white;
+    background: linear-gradient(135deg, var(--leaf-bright), var(--leaf));
+    box-shadow: 0 8px 22px rgba(112, 169, 60, 0.28);
+}
+
+.button-primary:hover {
+    background: linear-gradient(135deg, #97ce59, #639b32);
+}
+
+.button-secondary {
+    color: var(--forest);
+    background: #edf8e3;
+}
+
+.button-secondary:hover {
+    background: #dff2cd;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr 1fr;
+    gap: 14px;
+    margin: 18px 0;
+}
+
+.stat-card {
+    min-height: 108px;
+    padding: 20px 22px;
+    background: rgba(255, 255, 255, 0.90);
+    border: 1px solid rgba(220, 233, 210, 0.95);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    backdrop-filter: blur(12px);
+}
+
+.stat-card-main {
+    color: white;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(255,255,255,0.16), transparent 12rem),
+        linear-gradient(135deg, #72ad3d, #4f8424);
+    border-color: transparent;
+}
+
+.stat-label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--text-muted);
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+}
+
+.stat-card-main .stat-label {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.stat-value {
+    display: block;
+    font-size: 2.45rem;
+    line-height: 1;
+    letter-spacing: -0.04em;
+}
+
+.stat-value-small {
+    color: var(--forest);
+    font-size: 2rem;
+}
+
+.intro-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 16px;
+    padding: 21px 24px;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+}
+
+.intro-card h2 {
+    margin: 0 0 4px;
+    color: var(--forest);
+    font-size: 1.18rem;
+}
+
+.intro-card p {
+    max-width: 720px;
+    margin: 0;
+    color: var(--text-muted);
+    line-height: 1.55;
+}
+
+.save-badge {
+    flex: 0 0 auto;
+    padding: 9px 12px;
+    color: var(--forest);
+    background: var(--pistachio);
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 800;
+}
+
+.semester-list {
+    display: grid;
+    gap: 14px;
+}
+
+.semester-card {
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+}
+
+.semester-card summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    min-height: 76px;
+    padding: 17px 20px;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+}
+
+.semester-card summary::-webkit-details-marker {
+    display: none;
+}
+
+.semester-card[open] summary {
+    background: linear-gradient(180deg, #fbfff8, #f4faef);
+    border-bottom: 1px solid var(--border);
+}
+
+.semester-card summary strong {
+    display: block;
+    margin-top: 2px;
+    color: var(--forest);
+    font-size: 1.05rem;
+}
+
+.semester-kicker {
+    color: var(--leaf);
+    font-size: 0.70rem;
+    font-weight: 800;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+}
+
+.semester-summary {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.semester-progress {
+    padding: 7px 10px;
+    color: var(--forest);
+    background: var(--pistachio);
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
+.chevron {
+    width: 10px;
+    height: 10px;
+    border-right: 2px solid var(--forest);
+    border-bottom: 2px solid var(--forest);
+    transform: rotate(45deg);
+    transition: transform 180ms ease;
+}
+
+.semester-card[open] .chevron {
+    transform: rotate(225deg);
+}
+
+.semester-content {
+    padding: 18px 20px 20px;
+}
+
+.course-grid {
+    display: grid;
+    grid-template-columns: minmax(230px, 1fr) 96px 105px 44px;
+    gap: 10px;
+    align-items: center;
+}
+
+.course-grid-head {
+    padding: 0 5px 8px;
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.course-rows {
+    display: grid;
+    gap: 8px;
+}
+
+.course-row {
+    display: grid;
+    grid-template-columns: minmax(230px, 1fr) 96px 105px 44px;
+    gap: 10px;
+    align-items: center;
+    padding: 10px;
+    background: var(--surface-muted);
+    border: 1px solid transparent;
+    border-radius: 15px;
+    transition:
+        border-color 150ms ease,
+        background 150ms ease;
+}
+
+.course-row:focus-within {
+    background: #fbfff8;
+    border-color: #b9d99e;
+}
+
+.field {
+    display: block;
+    min-width: 0;
+}
+
+.mobile-label {
+    display: none;
+}
+
+input,
+select {
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    padding: 0 12px;
+    color: var(--text);
+    background: white;
+    border: 1px solid #d5e2cc;
+    border-radius: 11px;
+    outline: none;
+    transition:
+        border-color 150ms ease,
+        box-shadow 150ms ease;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--leaf);
+    box-shadow: 0 0 0 3px rgba(112, 169, 60, 0.14);
+}
+
+.course-name {
+    font-weight: 650;
+}
+
+.course-credit {
+    text-align: center;
+}
+
+.course-grade {
+    color: var(--forest);
+    font-weight: 800;
+}
+
+.remove-button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    color: var(--danger);
+    background: var(--danger-soft);
+    border: 0;
+    border-radius: 11px;
+    cursor: pointer;
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.remove-button:hover {
+    color: white;
+    background: var(--danger);
+}
+
+.add-course-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 42px;
+    margin-top: 13px;
+    padding: 0 13px;
+    color: var(--forest);
+    background: var(--pistachio);
+    border: 0;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 800;
+}
+
+.add-course-button:hover {
+    background: #d0edb4;
+}
+
+.mobile-action-bar {
+    display: none;
+}
+
+.notice-dialog {
+    width: min(520px, calc(100% - 32px));
+    padding: 30px;
+    text-align: center;
+    background: white;
+    border: 0;
+    border-radius: 25px;
+    box-shadow: 0 30px 90px rgba(20, 50, 0, 0.30);
+}
+
+.notice-dialog::backdrop {
+    background: rgba(18, 44, 1, 0.62);
+    backdrop-filter: blur(6px);
+}
+
+.dialog-icon {
+    display: grid;
+    place-items: center;
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 17px;
+    color: white;
+    background: linear-gradient(135deg, var(--leaf-bright), var(--forest));
+    border-radius: 20px;
+    font-size: 1.05rem;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    box-shadow: 0 12px 28px rgba(36, 85, 1, 0.22);
+}
+
+.notice-dialog h2 {
+    margin: 0 0 10px;
+    color: var(--forest);
+    font-size: 1.55rem;
+}
+
+.notice-dialog p {
+    margin: 0;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.dialog-button {
+    width: 100%;
+    margin-top: 22px;
+}
+
+.toast {
+    position: fixed;
+    z-index: 50;
+    left: 50%;
+    bottom: calc(24px + var(--safe-bottom));
+    max-width: min(430px, calc(100% - 32px));
+    padding: 13px 16px;
+    color: white;
+    background: #25321f;
+    border-radius: 13px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+    font-size: 0.9rem;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 18px);
+    transition: 180ms ease;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.toast.error {
+    background: #9e3737;
+}
+
+@media (max-width: 780px) {
+    body {
+        padding-bottom: calc(84px + var(--safe-bottom));
+    }
+
+    .app-shell {
+        width: min(100% - 20px, 680px);
+        padding: 10px 0 28px;
+    }
+
+    .topbar {
+        min-height: 0;
+        padding: 18px;
+        border-radius: 22px;
+    }
+
+    .logo-wrap {
+        width: 96px;
+        height: 60px;
+        padding: 8px 10px;
+        border-radius: 14px;
+    }
+
+    .brand {
+        gap: 14px;
+    }
+
+    h1 {
+        font-size: 1.9rem;
+    }
+
+    .eyebrow {
+        font-size: 0.65rem;
+    }
+
+    .subtitle {
+        display: none;
+    }
+
+    .desktop-actions {
+        display: none;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin: 12px 0;
+    }
+
+    .stat-card {
+        min-height: 92px;
+        padding: 16px;
+        border-radius: 17px;
+    }
+
+    .stat-card-main {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+    }
+
+    .stat-card-main .stat-label {
+        margin: 0 12px 4px 0;
+    }
+
+    .stat-value {
+        font-size: 2.65rem;
+    }
+
+    .stat-value-small {
+        font-size: 1.75rem;
+    }
+
+    .intro-card {
+        display: block;
+        margin-bottom: 12px;
+        padding: 17px;
+        border-radius: 17px;
+    }
+
+    .intro-card p {
+        font-size: 0.9rem;
+    }
+
+    .save-badge {
+        display: inline-block;
+        margin-top: 12px;
+    }
+
+    .semester-list {
+        gap: 10px;
+    }
+
+    .semester-card {
+        border-radius: 17px;
+    }
+
+    .semester-card summary {
+        min-height: 68px;
+        padding: 14px 15px;
+    }
+
+    .semester-content {
+        padding: 12px;
+    }
+
+    .course-grid-head {
+        display: none;
+    }
+
+    .course-rows {
+        gap: 10px;
+    }
+
+    .course-row {
+        grid-template-columns: minmax(0, 1fr) 82px 46px;
+        grid-template-areas:
+            "course course remove"
+            "credit grade remove";
+        gap: 9px;
+        padding: 11px;
+        border-radius: 14px;
+    }
+
+    .course-field {
+        grid-area: course;
+    }
+
+    .credit-field {
+        grid-area: credit;
+    }
+
+    .grade-field {
+        grid-area: grade;
+    }
+
+    .remove-button {
+        grid-area: remove;
+        align-self: stretch;
+        height: auto;
+        min-height: 44px;
+    }
+
+    .mobile-label {
+        display: block;
+        margin: 0 0 5px 2px;
+        color: var(--text-muted);
+        font-size: 0.66rem;
+        font-weight: 800;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+    }
+
+    input,
+    select {
+        height: 43px;
+    }
+
+    .add-course-button {
+        width: 100%;
+        justify-content: center;
+        margin-top: 10px;
+    }
+
+    .mobile-action-bar {
+        position: fixed;
+        z-index: 40;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: grid;
+        grid-template-columns: 0.72fr 1.28fr;
+        gap: 10px;
+        padding:
+            10px
+            12px
+            calc(10px + var(--safe-bottom));
+        background: rgba(255, 255, 255, 0.88);
+        border-top: 1px solid rgba(210, 225, 199, 0.88);
+        box-shadow: 0 -10px 35px rgba(36, 85, 1, 0.10);
+        backdrop-filter: blur(18px);
+    }
+
+    .mobile-action-bar .button {
+        min-height: 50px;
+    }
+
+    .toast {
+        bottom: calc(86px + var(--safe-bottom));
+    }
+
+    .notice-dialog {
+        padding: 25px 21px;
+        border-radius: 22px;
+    }
+}
+
+@media (max-width: 430px) {
+    .app-shell {
+        width: calc(100% - 14px);
+    }
+
+    .topbar {
+        padding: 15px;
+    }
+
+    .logo-wrap {
+        width: 84px;
+        height: 54px;
+    }
+
+    h1 {
+        font-size: 1.65rem;
+    }
+
+    .semester-progress {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
